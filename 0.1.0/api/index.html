@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/CSDA_logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -603,7 +603,7 @@
   </span>
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">PRODUCTION_URL</span> <span class="o">=</span> <span class="s1">&#39;https://csdap.earthdata.nasa.gov&#39;</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">PRODUCTION_URL</span> <span class="o">=</span> <span class="s1">'https://csdap.earthdata.nasa.gov'</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -993,7 +993,7 @@
 <span class="normal">388</span>
 <span class="normal">389</span>
 <span class="normal">390</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">CsdaClient</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A client for logging into and interacting with CSDA API services.</span>
 
 <span class="sd">    A `CsdaClient` can be used as a context manager:</span>
@@ -1004,13 +1004,13 @@
 <span class="sd">    ...</span>
 <span class="sd">    &gt;&gt;&gt; # The underlying http connection has been closed.</span>
 <span class="sd">    ```</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span> <span class="n">auth</span><span class="p">:</span> <span class="n">Auth</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">PRODUCTION_URL</span><span class="p">,</span> <span class="n">httpx_client</span><span class="p">:</span> <span class="n">Client</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Opens and logs in a CSDA client.</span>
+<span class="w">        </span><span class="sd">"""Opens and logs in a CSDA client.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            auth: A [`httpx.Auth`](https://www.python-httpx.org/advanced/authentication/) that will be used for [Earthdata login](https://urs.earthdata.nasa.gov).</span>
@@ -1020,7 +1020,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A logged-in client.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">httpx_client</span><span class="o">=</span><span class="n">httpx_client</span><span class="p">)</span>
         <span class="n">client</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">auth</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">client</span>
@@ -1028,9 +1028,9 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">PRODUCTION_URL</span><span class="p">,</span> <span class="n">httpx_client</span><span class="p">:</span> <span class="n">Client</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a new, un-logged-in CSDA client.</span>
+<span class="w">        </span><span class="sd">"""Creates a new, un-logged-in CSDA client.</span>
 
-<span class="sd">        Once you&#39;ve created a client, use [login][csda_client.CsdaClient.login] to get an auth token.</span>
+<span class="sd">        Once you've created a client, use [login][csda_client.CsdaClient.login] to get an auth token.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            url: The CSDA instance to use for queries.</span>
@@ -1038,9 +1038,9 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An un-logged-in client.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">httpx_client</span> <span class="ow">or</span> <span class="n">Client</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;User-Agent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">USER_AGENT</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"User-Agent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">USER_AGENT</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">url</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
@@ -1055,81 +1055,81 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Verifies the currently logged in user, returning the response.</span>
+<span class="w">        </span><span class="sd">"""Verifies the currently logged in user, returning the response.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The string response from the authentication verification.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">&quot;/api/v1/auth/verify&quot;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"/api/v1/auth/verify"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Profile</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns a user&#39;s [profile][csda_client.models.Profile].</span>
+<span class="w">        </span><span class="sd">"""Returns a user's [profile][csda_client.models.Profile].</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            username: A Earthdata Login username</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            That user&#39;s CSDA profile</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            That user's CSDA profile</span>
+<span class="sd">        """</span>
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-            <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;/signup/api/users/</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">/&quot;</span><span class="p">,</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"/signup/api/users/</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">/"</span><span class="p">,</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">Profile</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">download_item</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Item</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Downloads a single asset from a STAC item to a local file.</span>
+<span class="w">        </span><span class="sd">"""Downloads a single asset from a STAC item to a local file.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            item: A [pystac.Item][]</span>
-<span class="sd">            asset_key: The item&#39;s asset key that you would like to download</span>
+<span class="sd">            asset_key: The item's asset key that you would like to download</span>
 <span class="sd">            path: The file to which the asset will be saved</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">collection_id</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">collection_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Cannot download an item without a collection id&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot download an item without a collection id"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Downloads an asset.</span>
+<span class="w">        </span><span class="sd">"""Downloads an asset.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            collection_id: The STAC collection id</span>
 <span class="sd">            item_id: The STAC item id</span>
 <span class="sd">            asset_key: The asset key</span>
 <span class="sd">            path: The file to which the asset will be saved</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">request_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/api/v2/download/</span><span class="si">{</span><span class="n">collection_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">item_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">asset_key</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">request_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="n">request_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/api/v2/download/</span><span class="si">{</span><span class="n">collection_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">item_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">asset_key</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">request_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">iter_bytes</span><span class="p">(</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">8</span><span class="p">):</span>
                     <span class="k">if</span> <span class="n">chunk</span><span class="p">:</span>
                         <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">vendors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Vendor</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Iterates over all vendors.</span>
+<span class="w">        </span><span class="sd">"""Iterates over all vendors.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An iterator over all vendors in the CSDA system that you have permissions to see</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">&quot;/signup/vendors/api/vendors/&quot;</span><span class="p">)</span>
+<span class="sd">        """</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"/signup/vendors/api/vendors/"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">():</span>
             <span class="k">yield</span> <span class="n">Vendor</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">products</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vendor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Product</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Iterates over all products for a given vendor id.</span>
+<span class="w">        </span><span class="sd">"""Iterates over all products for a given vendor id.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            vendor_id: The id of the vendor</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            An iterator over all products that belong to the provided vendor.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;/signup/vendors/api/products/?vendor=</span><span class="si">{</span><span class="n">vendor_id</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"/signup/vendors/api/products/?vendor=</span><span class="si">{</span><span class="n">vendor_id</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">():</span>
             <span class="k">yield</span> <span class="n">Product</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
@@ -1137,7 +1137,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">create_tasking_proposal</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">tasking_proposal</span><span class="p">:</span> <span class="n">CreateTaskingProposal</span><span class="p">,</span> <span class="n">submit</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TaskingProposal</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a new tasking proposal.</span>
+<span class="w">        </span><span class="sd">"""Creates a new tasking proposal.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            tasking_proposal: The tasking proposal to create</span>
@@ -1145,34 +1145,34 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The created tasking proposal</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;/signup/tasking/api/proposals&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="s2">"/signup/tasking/api/proposals"</span>
         <span class="k">if</span> <span class="n">submit</span><span class="p">:</span>
-            <span class="n">path</span> <span class="o">+=</span> <span class="s2">&quot;?submit=true&quot;</span>
+            <span class="n">path</span> <span class="o">+=</span> <span class="s2">"?submit=true"</span>
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
-            <span class="n">json</span><span class="o">=</span><span class="n">tasking_proposal</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">),</span>
+            <span class="n">json</span><span class="o">=</span><span class="n">tasking_proposal</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">TaskingProposal</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_tasking_order_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">product_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderParameters</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the tasking order parameters for a given STAPI product.</span>
+<span class="w">        </span><span class="sd">"""Returns the tasking order parameters for a given STAPI product.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            product_id: The STAPI product id</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            That product&#39;s order parameters</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/order-parameters&quot;</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+<span class="sd">            That product's order parameters</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/order-parameters"</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">OrderParameters</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">create_tasking_request</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">product_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">order_payload</span><span class="p">:</span> <span class="n">OrderPayload</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Order</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Creates a new tasking request.</span>
+<span class="w">        </span><span class="sd">"""Creates a new tasking request.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            product_id: The STAPI product id</span>
@@ -1180,10 +1180,10 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            The created order</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/orders&quot;</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/orders"</span>
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">order_payload</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">order_payload</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">Order</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 
@@ -1191,67 +1191,67 @@
         <span class="k">return</span> <span class="n">urljoin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">auth</span><span class="p">:</span> <span class="n">Auth</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Log in this client with authentication.</span>
+<span class="w">        </span><span class="sd">"""Log in this client with authentication.</span>
 
 <span class="sd">        The retrieved token is saved in the session headers.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            auth: The `httpx.Auth` to use for logging in. This is usually either `BasicAuth` or `NetrcAuth`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request_auth</span><span class="p">(</span>
-            <span class="s2">&quot;&quot;</span><span class="p">,</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span>
-            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;redirect_uri&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">},</span>
+            <span class="s2">""</span><span class="p">,</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span>
+            <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"redirect_uri"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">},</span>
             <span class="n">follow_redirects</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">raise_for_status</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Expected API to respond with a redirect, got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Expected API to respond with a redirect, got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
 
-        <span class="n">edl_url</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Location&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">edl_url</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Location"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
         <span class="n">redirect_path</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="n">edl_url</span><span class="p">)</span><span class="o">.</span><span class="n">path</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">redirect_path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;/oauth/authorize&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">redirect_path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/oauth/authorize"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Expected redirect to /oauth/authorize, got </span><span class="si">{</span><span class="n">redirect_path</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"Expected redirect to /oauth/authorize, got </span><span class="si">{</span><span class="n">redirect_path</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Authenticating with Earthdata Login...&quot;</span><span class="p">)</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">edl_url</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="n">auth</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Authenticating with Earthdata Login..."</span><span class="p">)</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">edl_url</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="n">auth</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-                <span class="s2">&quot;Expected Earthdata Login to respond with a redirect, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"Expected Earthdata Login to respond with a redirect, "</span>
+                <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
 
-        <span class="n">querystring</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">urlparse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Location&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
+        <span class="n">querystring</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">urlparse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"Location"</span><span class="p">])</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span>
-            <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span>
+            <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
             <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">302</span>
-            <span class="ow">and</span> <span class="s2">&quot;resolution_url&quot;</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span>
+            <span class="ow">and</span> <span class="s2">"resolution_url"</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span>
         <span class="p">):</span>
-            <span class="n">start</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;resolution_url&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="s2">&quot;resolution_url&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-            <span class="n">end</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"resolution_url"</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"resolution_url"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'"'</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
             <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-                <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
                     <span class="p">[</span>
-                        <span class="s2">&quot;Authorization required for this application,&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;please authorize by visiting the resolution url&quot;</span><span class="p">,</span>
+                        <span class="s2">"Authorization required for this application,"</span><span class="p">,</span>
+                        <span class="s2">"please authorize by visiting the resolution url"</span><span class="p">,</span>
                         <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">],</span>
                     <span class="p">]</span>
                 <span class="p">)</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span><span class="n">querystring</span><span class="p">[</span><span class="s2">&quot;error_msg&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span><span class="n">querystring</span><span class="p">[</span><span class="s2">"error_msg"</span><span class="p">])</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Exchanging authorization code for access token...&quot;</span><span class="p">)</span>
-        <span class="n">code</span> <span class="o">=</span> <span class="n">querystring</span><span class="p">[</span><span class="s2">&quot;code&quot;</span><span class="p">]</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request_auth</span><span class="p">(</span><span class="s2">&quot;token&quot;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;code&quot;</span><span class="p">:</span> <span class="n">code</span><span class="p">})</span>
-        <span class="n">token</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;access_token&quot;</span><span class="p">]</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Exchanging authorization code for access token..."</span><span class="p">)</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="n">querystring</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request_auth</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="n">code</span><span class="p">})</span>
+        <span class="n">token</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"access_token"</span><span class="p">]</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"Authorization"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">request</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -1265,7 +1265,7 @@
         <span class="n">json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">raise_for_status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sends a request and returns its response.</span>
+<span class="w">        </span><span class="sd">"""Sends a request and returns its response.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            method: The HTTP method to use for the request.</span>
@@ -1282,7 +1282,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            HTTPStatusError: Raise if `raise_for_status` is true and the request is not successful</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
             <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
             <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_url</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
@@ -1296,13 +1296,13 @@
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
             <span class="k">except</span> <span class="n">HTTPStatusError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HTTP status error (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP status error (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="n">e</span>
         <span class="k">return</span> <span class="n">response</span>
 
     <span class="nd">@contextmanager</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stream</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="n">Method</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Response</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Streams a response.</span>
+<span class="w">        </span><span class="sd">"""Streams a response.</span>
 
 <span class="sd">        This method raises an error on an unsuccessful request.</span>
 
@@ -1312,7 +1312,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            A streaming response</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
             <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_url</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">follow_redirects</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
@@ -1329,9 +1329,9 @@
         <span class="n">follow_redirects</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">raise_for_status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sends a request to an auth endpoint.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Sends a request to an auth endpoint."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-            <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;/api/v1/auth/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"/api/v1/auth/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
             <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span>
             <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
@@ -1493,7 +1493,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span> <span class="n">auth</span><span class="p">:</span> <span class="n">Auth</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">PRODUCTION_URL</span><span class="p">,</span> <span class="n">httpx_client</span><span class="p">:</span> <span class="n">Client</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Opens and logs in a CSDA client.</span>
+<span class="w">    </span><span class="sd">"""Opens and logs in a CSDA client.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        auth: A [`httpx.Auth`](https://www.python-httpx.org/advanced/authentication/) that will be used for [Earthdata login](https://urs.earthdata.nasa.gov).</span>
@@ -1503,7 +1503,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A logged-in client.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">client</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">httpx_client</span><span class="o">=</span><span class="n">httpx_client</span><span class="p">)</span>
     <span class="n">client</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">auth</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">client</span>
@@ -1629,9 +1629,9 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">PRODUCTION_URL</span><span class="p">,</span> <span class="n">httpx_client</span><span class="p">:</span> <span class="n">Client</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a new, un-logged-in CSDA client.</span>
+<span class="w">    </span><span class="sd">"""Creates a new, un-logged-in CSDA client.</span>
 
-<span class="sd">    Once you&#39;ve created a client, use [login][csda_client.CsdaClient.login] to get an auth token.</span>
+<span class="sd">    Once you've created a client, use [login][csda_client.CsdaClient.login] to get an auth token.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        url: The CSDA instance to use for queries.</span>
@@ -1639,9 +1639,9 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        An un-logged-in client.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">httpx_client</span> <span class="ow">or</span> <span class="n">Client</span><span class="p">()</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;User-Agent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">USER_AGENT</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"User-Agent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">USER_AGENT</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">url</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1698,12 +1698,12 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">112</span>
 <span class="normal">113</span>
 <span class="normal">114</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifies the currently logged in user, returning the response.</span>
+<span class="w">    </span><span class="sd">"""Verifies the currently logged in user, returning the response.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The string response from the authentication verification.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">&quot;/api/v1/auth/verify&quot;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"/api/v1/auth/verify"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1797,17 +1797,17 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">127</span>
 <span class="normal">128</span>
 <span class="normal">129</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Profile</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a user&#39;s [profile][csda_client.models.Profile].</span>
+<span class="w">    </span><span class="sd">"""Returns a user's [profile][csda_client.models.Profile].</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        username: A Earthdata Login username</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        That user&#39;s CSDA profile</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        That user's CSDA profile</span>
+<span class="sd">    """</span>
     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-        <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;/signup/api/users/</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">/&quot;</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+        <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"/signup/api/users/</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">/"</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">Profile</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div></td></tr></table></div>
@@ -1911,17 +1911,17 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">140</span>
 <span class="normal">141</span>
 <span class="normal">142</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_item</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Item</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloads a single asset from a STAC item to a local file.</span>
+<span class="w">    </span><span class="sd">"""Downloads a single asset from a STAC item to a local file.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        item: A [pystac.Item][]</span>
-<span class="sd">        asset_key: The item&#39;s asset key that you would like to download</span>
+<span class="sd">        asset_key: The item's asset key that you would like to download</span>
 <span class="sd">        path: The file to which the asset will be saved</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">collection_id</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">collection_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Cannot download an item without a collection id&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot download an item without a collection id"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2049,17 +2049,17 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">160</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">asset_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloads an asset.</span>
+<span class="w">    </span><span class="sd">"""Downloads an asset.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        collection_id: The STAC collection id</span>
 <span class="sd">        item_id: The STAC item id</span>
 <span class="sd">        asset_key: The asset key</span>
 <span class="sd">        path: The file to which the asset will be saved</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">request_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/api/v2/download/</span><span class="si">{</span><span class="n">collection_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">item_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">asset_key</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">request_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="n">request_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/api/v2/download/</span><span class="si">{</span><span class="n">collection_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">item_id</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">asset_key</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">request_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">iter_bytes</span><span class="p">(</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">8</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">chunk</span><span class="p">:</span>
                     <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
@@ -2119,12 +2119,12 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">168</span>
 <span class="normal">169</span>
 <span class="normal">170</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">vendors</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Vendor</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Iterates over all vendors.</span>
+<span class="w">    </span><span class="sd">"""Iterates over all vendors.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        An iterator over all vendors in the CSDA system that you have permissions to see</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">&quot;/signup/vendors/api/vendors/&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"/signup/vendors/api/vendors/"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">():</span>
         <span class="k">yield</span> <span class="n">Vendor</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -2219,16 +2219,16 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">183</span>
 <span class="normal">184</span>
 <span class="normal">185</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">products</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vendor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Product</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Iterates over all products for a given vendor id.</span>
+<span class="w">    </span><span class="sd">"""Iterates over all products for a given vendor id.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        vendor_id: The id of the vendor</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        An iterator over all products that belong to the provided vendor.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;/signup/vendors/api/products/?vendor=</span><span class="si">{</span><span class="n">vendor_id</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"/signup/vendors/api/products/?vendor=</span><span class="si">{</span><span class="n">vendor_id</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
     <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">():</span>
         <span class="k">yield</span> <span class="n">Product</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
@@ -2351,7 +2351,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">207</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_tasking_proposal</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">tasking_proposal</span><span class="p">:</span> <span class="n">CreateTaskingProposal</span><span class="p">,</span> <span class="n">submit</span><span class="p">:</span> <span class="nb">bool</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TaskingProposal</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a new tasking proposal.</span>
+<span class="w">    </span><span class="sd">"""Creates a new tasking proposal.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        tasking_proposal: The tasking proposal to create</span>
@@ -2359,14 +2359,14 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The created tasking proposal</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;/signup/tasking/api/proposals&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="s2">"/signup/tasking/api/proposals"</span>
     <span class="k">if</span> <span class="n">submit</span><span class="p">:</span>
-        <span class="n">path</span> <span class="o">+=</span> <span class="s2">&quot;?submit=true&quot;</span>
+        <span class="n">path</span> <span class="o">+=</span> <span class="s2">"?submit=true"</span>
     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span>
         <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
-        <span class="n">json</span><span class="o">=</span><span class="n">tasking_proposal</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">),</span>
+        <span class="n">json</span><span class="o">=</span><span class="n">tasking_proposal</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">TaskingProposal</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div></td></tr></table></div>
@@ -2461,16 +2461,16 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">218</span>
 <span class="normal">219</span>
 <span class="normal">220</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_tasking_order_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">product_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OrderParameters</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the tasking order parameters for a given STAPI product.</span>
+<span class="w">    </span><span class="sd">"""Returns the tasking order parameters for a given STAPI product.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        product_id: The STAPI product id</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        That product&#39;s order parameters</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/order-parameters&quot;</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+<span class="sd">        That product's order parameters</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/order-parameters"</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">OrderParameters</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2587,7 +2587,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">238</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_tasking_request</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">product_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">order_payload</span><span class="p">:</span> <span class="n">OrderPayload</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Order</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a new tasking request.</span>
+<span class="w">    </span><span class="sd">"""Creates a new tasking request.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        product_id: The STAPI product id</span>
@@ -2595,10 +2595,10 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The created order</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/orders&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/api/v1/stapi/products/</span><span class="si">{</span><span class="n">product_id</span><span class="si">}</span><span class="s2">/orders"</span>
     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">order_payload</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">order_payload</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">Order</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div></td></tr></table></div>
@@ -2719,67 +2719,67 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">302</span>
 <span class="normal">303</span>
 <span class="normal">304</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">auth</span><span class="p">:</span> <span class="n">Auth</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Log in this client with authentication.</span>
+<span class="w">    </span><span class="sd">"""Log in this client with authentication.</span>
 
 <span class="sd">    The retrieved token is saved in the session headers.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        auth: The `httpx.Auth` to use for logging in. This is usually either `BasicAuth` or `NetrcAuth`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request_auth</span><span class="p">(</span>
-        <span class="s2">&quot;&quot;</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span>
-        <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;redirect_uri&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">},</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"redirect_uri"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">},</span>
         <span class="n">follow_redirects</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">raise_for_status</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Expected API to respond with a redirect, got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"Expected API to respond with a redirect, got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
-    <span class="n">edl_url</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Location&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="n">edl_url</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Location"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
     <span class="n">redirect_path</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="n">edl_url</span><span class="p">)</span><span class="o">.</span><span class="n">path</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">redirect_path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;/oauth/authorize&quot;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">redirect_path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/oauth/authorize"</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Expected redirect to /oauth/authorize, got </span><span class="si">{</span><span class="n">redirect_path</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"Expected redirect to /oauth/authorize, got </span><span class="si">{</span><span class="n">redirect_path</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Authenticating with Earthdata Login...&quot;</span><span class="p">)</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">edl_url</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="n">auth</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Authenticating with Earthdata Login..."</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">edl_url</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"GET"</span><span class="p">,</span> <span class="n">auth</span><span class="o">=</span><span class="n">auth</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-            <span class="s2">&quot;Expected Earthdata Login to respond with a redirect, &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="s2">"Expected Earthdata Login to respond with a redirect, "</span>
+            <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
-    <span class="n">querystring</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">urlparse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Location&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
+    <span class="n">querystring</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">urlparse</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"Location"</span><span class="p">])</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
     <span class="k">if</span> <span class="p">(</span>
-        <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span>
+        <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
         <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">302</span>
-        <span class="ow">and</span> <span class="s2">&quot;resolution_url&quot;</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span>
+        <span class="ow">and</span> <span class="s2">"resolution_url"</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span>
     <span class="p">):</span>
-        <span class="n">start</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;resolution_url&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="s2">&quot;resolution_url&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="n">end</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"resolution_url"</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"resolution_url"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'"'</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
         <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span>
-            <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
                 <span class="p">[</span>
-                    <span class="s2">&quot;Authorization required for this application,&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;please authorize by visiting the resolution url&quot;</span><span class="p">,</span>
+                    <span class="s2">"Authorization required for this application,"</span><span class="p">,</span>
+                    <span class="s2">"please authorize by visiting the resolution url"</span><span class="p">,</span>
                     <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">],</span>
                 <span class="p">]</span>
             <span class="p">)</span>
         <span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span><span class="n">querystring</span><span class="p">[</span><span class="s2">&quot;error_msg&quot;</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">querystring</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">AuthError</span><span class="p">(</span><span class="n">querystring</span><span class="p">[</span><span class="s2">"error_msg"</span><span class="p">])</span>
 
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Exchanging authorization code for access token...&quot;</span><span class="p">)</span>
-    <span class="n">code</span> <span class="o">=</span> <span class="n">querystring</span><span class="p">[</span><span class="s2">&quot;code&quot;</span><span class="p">]</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request_auth</span><span class="p">(</span><span class="s2">&quot;token&quot;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;POST&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;code&quot;</span><span class="p">:</span> <span class="n">code</span><span class="p">})</span>
-    <span class="n">token</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;access_token&quot;</span><span class="p">]</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Exchanging authorization code for access token..."</span><span class="p">)</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">querystring</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request_auth</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="n">code</span><span class="p">})</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"access_token"</span><span class="p">]</span>
 
-    <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"Authorization"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3060,7 +3060,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
     <span class="n">json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">raise_for_status</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Sends a request and returns its response.</span>
+<span class="w">    </span><span class="sd">"""Sends a request and returns its response.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        method: The HTTP method to use for the request.</span>
@@ -3077,7 +3077,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        HTTPStatusError: Raise if `raise_for_status` is true and the request is not successful</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">request</span><span class="p">(</span>
         <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
         <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_url</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
@@ -3091,7 +3091,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
         <span class="k">except</span> <span class="n">HTTPStatusError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;HTTP status error (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP status error (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">raise</span> <span class="n">e</span>
     <span class="k">return</span> <span class="n">response</span>
 </code></pre></div></td></tr></table></div>
@@ -3208,7 +3208,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 <span class="normal">369</span>
 <span class="normal">370</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@contextmanager</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">stream</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="n">Method</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Response</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Streams a response.</span>
+<span class="w">    </span><span class="sd">"""Streams a response.</span>
 
 <span class="sd">    This method raises an error on an unsuccessful request.</span>
 
@@ -3218,7 +3218,7 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A streaming response</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
         <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_url</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">follow_redirects</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
@@ -3345,11 +3345,118 @@ We recommend either <code>BasicAuth</code> or <code>NetrcAuth</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.top", "search.share", "search.suggest", "toc.integrate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.top", "search.share", "search.suggest", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
-  </body>
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
 </html>
